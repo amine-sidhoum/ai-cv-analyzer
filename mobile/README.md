@@ -1,22 +1,30 @@
 # Mobile - AI CV Analyzer (React Native + Expo)
 
-## Prérequis
+## Prerequisites
 - Node.js LTS
-- Android Studio avec Android SDK et un Android Emulator configuré
+- Android Studio with Android SDK and a configured Android Emulator.
 
-## Installer et lancer
+## Installation and Setup
+
 ```powershell
 cd mobile
 npm install
 npx expo start
 ```
-Démarrez l'Android Emulator depuis Android Studio (Device Manager), puis dans le terminal Expo appuyez sur `a`.
 
-## Adresse API
-Dans `src/services/api.ts` :
-- Android Emulator : `http://10.0.2.2:8000`
-- Téléphone Android réel : remplacez par `http://IP_LOCALE_DU_PC:8000` et connectez les deux appareils au même Wi-Fi.
+Start the Android Emulator from Android Studio (Device Manager), then press `a` in the Expo terminal.
 
-L'option `usesCleartextTraffic` est activée pour le développement HTTP local. Pour une application publiée, utilisez HTTPS.
+Alternatively, you can launch Expo directly on Android:
 
-// npx expo start --android
+```bash
+npx expo start --android
+```
+
+## API Configuration
+
+In `src/services/api.ts`:
+
+- **Android Emulator:** `http://10.0.2.2:8000`
+- **Physical Android Device:** Replace the address with `http://LOCAL_PC_IP:8000` and connect both devices to the same Wi-Fi network.
+
+The `usesCleartextTraffic` option is enabled for local HTTP development. For a published application, use HTTPS.
