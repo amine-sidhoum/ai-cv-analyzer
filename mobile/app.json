@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "AI CV Analyzer",
+    "slug": "ai-cv-analyzer",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.aicvanalyzer.mobile",
+      "usesCleartextTraffic": true
+    }
+  }
+}
