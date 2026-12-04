@@ -1,6 +1,7 @@
 # Backend - AI CV Analyzer
 
 ## Installation (Windows)
+
 ```powershell
 cd backend
 py -m venv .venv
@@ -8,14 +9,21 @@ py -m venv .venv
 pip install -r requirements.txt
 ```
 
-Placez `cvmatch_pipeline.py` et `cvmatch_best_model.joblib` directement dans ce dossier `backend/`.
+Place `cvmatch_pipeline.py` and `cvmatch_best_model.joblib` directly inside the `backend/` directory.
 
-## Lancement
+## Running the Backend
+
 ```powershell
 python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-Testez `http://127.0.0.1:8000/health` et la documentation `http://127.0.0.1:8000/docs`.
+Test the API using:
 
-## Intégration ML
-Ouvrez `app/services/nlp_analyzer.py` et adaptez `analyze_cv()` aux features et à la méthode de prédiction réellement utilisées pendant l'entraînement. Le code de démonstration ne devine pas le format d'entrée du modèle.
+- Health Check: http://127.0.0.1:8000/health
+- API Documentation: http://127.0.0.1:8000/docs
+
+## ML Model Integration
+
+Open `app/services/nlp_analyzer.py` and adapt the `analyze_cv()` function to match the features and prediction method actually used during model training.
+
+The demonstration code does not automatically detect or infer the model's input format.
