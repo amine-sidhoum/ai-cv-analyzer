@@ -25,7 +25,10 @@ export default function HomeScreen() {
   }
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 22, paddingTop: 60 }}>
+    <ScrollView
+      contentContainerStyle={{ padding: 22, paddingTop: 60 }}
+      keyboardShouldPersistTaps="handled"
+    >
       <View style={{ gap: 16 }}>
         <Text style={{ fontSize: 28, fontWeight: "bold" }}>AI CV Analyzer</Text>
         <Text style={{ fontSize: 16, color: "#555" }}>

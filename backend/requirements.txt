@@ -1,9 +1,13 @@
+# IMPORTANT : le modèle cvmatch_best_model.joblib a été entraîné avec scikit-learn 1.6.1.
+# Ces versions n'ont pas de build pour Python 3.14/3.15 -> utilisez Python 3.12 ou 3.13.
+scikit-learn==1.6.1
+numpy==2.2.6
+pandas==2.2.3
+scipy==1.15.3
+joblib>=1.4.2
+
 fastapi
 uvicorn[standard]
 python-multipart
 pypdf
 python-docx
-joblib
-scikit-learn
-numpy
-pandas

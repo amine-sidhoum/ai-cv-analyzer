@@ -1,10 +1,11 @@
 # Mobile - AI CV Analyzer (React Native + Expo)
 
-## Prerequisites
+## Prérequis
 - Node.js LTS
-- Android Studio with Android SDK and a configured Android Emulator.
+- Android Studio avec le SDK Android et un émulateur configuré.
+- **Le backend doit tourner** (voir `backend/README.md`) : http://127.0.0.1:8000/health doit répondre.
 
-## Installation and Setup
+## Installation et lancement
 
 ```powershell
 cd mobile
@@ -12,19 +13,18 @@ npm install
 npx expo start
 ```
 
-Start the Android Emulator from Android Studio (Device Manager), then press `a` in the Expo terminal.
+Démarrez l'émulateur depuis Android Studio (Device Manager), puis appuyez sur `a` dans le terminal Expo.
+Si l'app se comporte bizarrement après une mise à jour : `npx expo start -c` (vide le cache Metro).
 
-Alternatively, you can launch Expo directly on Android:
+## Configuration de l'API
 
-```bash
-npx expo start --android
-```
+Dans `src/services/api.ts` :
 
-## API Configuration
+- **Émulateur Android :** `http://10.0.2.2:8000` (10.0.2.2 = le PC hôte)
+- **Téléphone réel :** `http://IP_LOCALE_DU_PC:8000` (même Wi-Fi que le PC)
 
-In `src/services/api.ts`:
+Si le backend est injoignable, l'application affiche une erreur après 6 secondes au lieu de tourner
+indéfiniment.
 
-- **Android Emulator:** `http://10.0.2.2:8000`
-- **Physical Android Device:** Replace the address with `http://LOCAL_PC_IP:8000` and connect both devices to the same Wi-Fi network.
-
-The `usesCleartextTraffic` option is enabled for local HTTP development. For a published application, use HTTPS.
+> Conseil : placez le projet dans un dossier non synchronisé par OneDrive (ex: `C:\dev\`), car
+> la synchronisation modifie des fichiers en continu et peut déclencher des rechargements Metro.
