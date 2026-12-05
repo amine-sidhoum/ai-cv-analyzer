@@ -669,16 +669,12 @@ def analyze_cv(cv_text: str, job_description: str) -> dict:
     )
     tier = classify_score(calibrated_score)
 
-    parts = [_TIER_MESSAGES[tier]]
-    if matched:
-        parts.append("Compétences en commun : " + ", ".join(matched[:10]) + ".")
-    if missing:
-        parts.append(
-            "Compétences demandées mais absentes de votre CV : " + ", ".join(missing[:10]) + "."
-        )
-
+    # Le message ne contient plus la liste des compétences : l'application mobile les
+    # affiche séparément (puces vertes / rouges) grâce à matched_skills / missing_skills.
     return {
         "score": calibrated_score,
         "tier": tier,
-        "message": "\n".join(parts),
+        "message": _TIER_MESSAGES[tier],
+        "matched_skills": matched,
+        "missing_skills": missing,
     }
