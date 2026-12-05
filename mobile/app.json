@@ -8,6 +8,9 @@
     "android": {
       "package": "com.aicvanalyzer.mobile",
       "usesCleartextTraffic": true
-    }
+    },
+    "plugins": [
+      "expo-font"
+    ]
   }
 }

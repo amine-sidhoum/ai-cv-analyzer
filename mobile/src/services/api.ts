@@ -10,6 +10,8 @@ export type AnalysisResult = {
   score: number;
   tier: string;
   message: string;
+  matched_skills?: string[];
+  missing_skills?: string[];
 };
 
 // fetch() n'a pas de timeout par défaut : si le serveur ne répond pas, l'indicateur de
